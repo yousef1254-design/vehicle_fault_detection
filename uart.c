@@ -10,7 +10,7 @@
 #include <avr/io.h>
 
 #ifndef F_CPU
-#error "F_CPU must be defined (e.g. F_CPU=8000000UL in the project symbols)"
+#error "F_CPU must be defined "
 #endif
 
 void UART_init(const UART_ConfigType * Config_Ptr)
@@ -28,17 +28,13 @@ void UART_init(const UART_ConfigType * Config_Ptr)
                            (16UL * Config_Ptr->baud_rate)) - 1);
 #endif
 
-    /* Enable the receiver and the transmitter (no interrupts) */
     UCSRB = (1<<RXEN) | (1<<TXEN);
 
-    /* URSEL = 1 to write in UCSRC, asynchronous mode (UMSEL = 0),
-     * then parity (UPM1:0), stop bits (USBS) and data size (UCSZ1:0) */
     UCSRC = (1<<URSEL)
           | ((Config_Ptr->parity)   << UPM0)
           | ((Config_Ptr->stop_bit) << USBS)
           | ((Config_Ptr->bit_data) << UCSZ0);
 
-    /* Baud rate registers (URSEL = 0 in UBRRH) */
     UBRRH = (uint8)(ubrr_value >> 8);
     UBRRL = (uint8)(ubrr_value);
 }
@@ -57,11 +53,6 @@ uint8 UART_recieveByte(void)
     while (BIT_IS_CLEAR(UCSRA, RXC));
 
     return UDR;
-}
-
-boolean UART_isDataReady(void)
-{
-    return (BIT_IS_SET(UCSRA, RXC)) ? TRUE : FALSE;
 }
 
 void UART_sendString(const uint8 *Str)

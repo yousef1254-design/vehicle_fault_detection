@@ -1,7 +1,7 @@
 /*
  * timer.c
  *
- *  Created on: Nov 17, 2026
+ *  Created on: Nov 14, 2026
  *      Author: YOUSEF
  */
 
@@ -72,9 +72,7 @@ ISR(TIMER2_COMP_vect)
     }
 }
 
-/*******************************************************************************
- *                           Private Functions                                 *
- *******************************************************************************/
+/*******************************************************************************/
 
 /* Convert the prescaler option to the CSx2:0 bits of the selected timer */
 static uint8 Timer_getClockBits(Timer_ID_Type id, Timer_ClockType clock)
@@ -111,9 +109,6 @@ static uint8 Timer_getClockBits(Timer_ID_Type id, Timer_ClockType clock)
     return bits;
 }
 
-/*******************************************************************************
- *                              Functions Definitions                          *
- *******************************************************************************/
 
 void Timer_init(const Timer_ConfigType * Config_Ptr)
 {
@@ -130,13 +125,13 @@ void Timer_init(const Timer_ConfigType * Config_Ptr)
         {
             OCR0   = (uint8)(Config_Ptr->timer_compare_MatchValue);
             TIMSK |= (1<<OCIE0);
-            /* Non-PWM (FOC0=1), CTC mode (WGM01=1), then the clock starts the timer */
+            /* Non-PWM, CTC mode, then the clock starts the timer */
             TCCR0  = (1<<FOC0) | (1<<WGM01) | clock_bits;
         }
         else
         {
             TIMSK |= (1<<TOIE0);
-            /* Non-PWM (FOC0=1), normal mode */
+            /* Non-PWM , normal mode */
             TCCR0  = (1<<FOC0) | clock_bits;
         }
         break;
@@ -151,7 +146,7 @@ void Timer_init(const Timer_ConfigType * Config_Ptr)
         {
             OCR1A  = Config_Ptr->timer_compare_MatchValue;
             TIMSK |= (1<<OCIE1A);
-            /* CTC mode with OCR1A as top (WGM12=1) */
+            /* CTC mode with OCR1A  */
             TCCR1B = (1<<WGM12) | clock_bits;
         }
         else

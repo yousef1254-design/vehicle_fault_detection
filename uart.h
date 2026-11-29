@@ -18,7 +18,6 @@
 #define UART_STRING_TERMINATOR      '#'
 
 
-/* The enum value is written directly in the UCSZ1:0 bits */
 typedef enum
 {
     UART_5_BIT_DATA,
@@ -27,7 +26,7 @@ typedef enum
     UART_8_BIT_DATA
 }UART_BitDataType;
 
-/* The enum value is written directly in the UPM1:0 bits */
+
 typedef enum
 {
     UART_PARITY_DISABLED = 0,
@@ -35,14 +34,14 @@ typedef enum
     UART_PARITY_ODD      = 3
 }UART_ParityType;
 
-/* The enum value is written directly in the USBS bit */
+
 typedef enum
 {
     UART_ONE_STOP_BIT,
     UART_TWO_STOP_BITS
 }UART_StopBitType;
 
-typedef uint32 UART_BaudRateType;   /* e.g. 9600, 19200, 115200 */
+typedef uint32 UART_BaudRateType;
 
 typedef struct
 {
@@ -52,6 +51,9 @@ typedef struct
     UART_BaudRateType baud_rate;
 }UART_ConfigType;
 
+/*******************************************************************************
+ *                              Functions Prototypes                           *
+ *******************************************************************************/
 
 /*
  * Description :
@@ -65,9 +67,6 @@ void UART_sendByte(const uint8 data);
 
 /* Receive one byte (polling). */
 uint8 UART_recieveByte(void);
-
-/* Non-blocking: TRUE if a byte was received and is waiting to be read. */
-boolean UART_isDataReady(void);
 
 /* Send a null-terminated string byte by byte. */
 void UART_sendString(const uint8 *Str);
